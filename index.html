@@ -26,7 +26,7 @@
       position: relative;
     }
 
-    /* แถบปุ่มบนสุด (เหมือนปุ่ม ติดตาม และ แชร์ ในรูป) */
+    /* แถบปุ่มบนสุด */
     .top-bar {
       position: absolute;
       top: 16px;
@@ -69,7 +69,7 @@
       text-decoration: none;
     }
 
-    /* รูปปกด้านบนแบบค่อยๆ ไล่เฉดจางเนียนๆ เหมือนในตัวอย่าง */
+    /* รูปปกด้านบนแบบค่อยๆ ไล่เฉดจาง */
     .hero {
       position: relative;
       height: 410px;
@@ -130,7 +130,7 @@
     /* Content Area */
     .content { padding: 8px 16px; display: flex; flex-direction: column; gap: 14px; }
 
-    /* ปุ่มแคปซูล (ช่องไลฟ์สด / Facebook) */
+    /* ปุ่มแคปซูล */
     .link-pill {
       display: flex;
       align-items: center;
@@ -152,7 +152,7 @@
       flex: 1; text-align: center; font-size: 14px; font-weight: 500; padding-right: 26px;
     }
 
-    /* การ์ดโชว์คลิป 3 ช่อง + ตัวเลขผู้ติดตาม */
+    /* การ์ดโชว์คลิป 3 ช่อง + ตัวเลขผู้ติดตาม (ไม่มีวงกลมตรงกลาง) */
     .card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -179,22 +179,11 @@
     }
     .media-item:hover img { transform: scale(1.05); }
 
-    .avatar-center {
-      width: 56px; height: 56px;
-      border-radius: 50%;
-      border: 3px solid #494c63;
-      object-fit: cover;
-      margin: -28px auto 6px;
-      display: block;
-      position: relative;
-      z-index: 2;
-      background: #35384a;
-    }
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
-      padding: 8px 12px 6px;
+      padding: 16px 12px 6px;
     }
     .stat-num { font-size: 17px; font-weight: 700; }
     .stat-label { font-size: 11px; color: #c7c9da; }
@@ -226,12 +215,10 @@
   <div class="container" id="app">กำลังโหลดข้อมูล...</div>
 
   <script>
-    // ข้อความและลิงก์ทั้งหมดตามตัวอย่างของคุณเป๊ะๆ
     const PROFILE = {
       name: "Sunday Jirapat",
       bio: "Sunday Offical 林健雄 🇹🇭🇨🇳",
-      coverImage: "cover.jpg",   // รูปปกด้านบน (ค่อยๆ ไล่จางลงมา)
-      avatarImage: "avatar.jpg", // รูปโปรไฟล์วงกลม
+      coverImage: "cover.jpg", // เปลี่ยนเป็นชื่อไฟล์รูปปกของคุณ
       socials: {
         instagram: "https://www.instagram.com/sun_jiraplus",
         tiktok: "https://www.tiktok.com/@sunday",
@@ -245,7 +232,7 @@
       instagramHandle: "@sun_jiraplus",
       facebookButton: {
         title: "Visit จิราพัชร์ ไพรสุวรรณ on Facebook",
-        url: "https://www.facebook.com/"
+        url: "https://www.facebook.com/sunday.jiraplus?"
       }
     };
 
@@ -310,7 +297,7 @@
 
         <div class="content">
           <a class="link-pill" href="${PROFILE.liveLink.url}" target="_blank">
-            <img src="${PROFILE.avatarImage}" alt="Avatar">
+            <img src="${PROFILE.coverImage}" alt="Avatar">
             <span>${PROFILE.liveLink.title}</span>
           </a>
 
@@ -318,7 +305,6 @@
             <div class="media-grid">
               ${data.tiktok.posts.map(p => `<a class="media-item" href="${p.url}" target="_blank"><img src="${p.img}" alt="TikTok"></a>`).join("")}
             </div>
-            <img class="avatar-center" src="${PROFILE.avatarImage}" alt="Profile">
             <div class="stats-row">
               <div><div class="stat-num">${data.tiktok.videos}</div><div class="stat-label">Videos</div></div>
               <div><div class="stat-num">${data.tiktok.likes}</div><div class="stat-label">Likes</div></div>
@@ -335,7 +321,6 @@
             <div class="media-grid">
               ${data.instagram.posts.map(p => `<a class="media-item" href="${p.url}" target="_blank"><img src="${p.img}" alt="IG"></a>`).join("")}
             </div>
-            <img class="avatar-center" src="${PROFILE.avatarImage}" alt="Profile">
             <div class="stats-row">
               <div><div class="stat-num">${data.instagram.postsCount}</div><div class="stat-label">Posts</div></div>
               <div><div class="stat-num">${data.instagram.followers}</div><div class="stat-label">Followers</div></div>
