@@ -1,0 +1,49 @@
+name: Auto Update Social Stats
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # รันอัตโนมัติทุก 6 ชั่วโมง
+  workflow_dispatch: # กดสั่งรันเองได้ตลอดเวลา
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch TikTok & IG Data
+        run: |
+          node -e '
+          const fs = require("fs");
+          async function run() {
+            let data = JSON.parse(fs.readFileSync("data.json", "utf8"));
+            try {
+              // พยายามดึงหน้าโปรไฟล์สาธารณะของ TikTok (เปลี่ยน @username ให้ตรง)
+              const res = await fetch("https://www.tiktok.com/@sunday", {
+                headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }
+              });
+              const html = await res.text();
+              const followerMatch = html.match(/"followerCount":(\d+)/);
+              const heartMatch = html.match(/"heartCount":(\d+)/);
+              const videoMatch = html.match(/"videoCount":(\d+)/);
+              
+              if (followerMatch) data.tiktok.followers = Number(followerMatch[1]).toLocaleString();
+              if (heartMatch) data.tiktok.likes = Number(heartMatch[1]).toLocaleString();
+              if (videoMatch) data.tiktok.videos = Number(videoMatch[1]).toLocaleString();
+            } catch (e) {
+              console.log("TikTok blocked or failed:", e.message);
+            }
+            fs.writeFileSync("data.json", JSON.stringify(data, null, 2));
+          }
+          run();
+          '
+
+      - name: Commit updated data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update stats" && git push)
