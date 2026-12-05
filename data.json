@@ -1,0 +1,22 @@
+{
+  "tiktok": {
+    "videos": "30",
+    "likes": "2.7K",
+    "followers": "2.4K",
+    "posts": [
+      { "img": "tt1.jpg", "url": "https://www.tiktok.com/@sunday" },
+      { "img": "tt2.jpg", "url": "https://www.tiktok.com/@sunday" },
+      { "img": "tt3.jpg", "url": "https://www.tiktok.com/@sunday" }
+    ]
+  },
+  "instagram": {
+    "postsCount": "4",
+    "followers": "220",
+    "following": "284",
+    "posts": [
+      { "img": "ig1.jpg", "url": "https://www.instagram.com/sun_jiraplus" },
+      { "img": "ig2.jpg", "url": "https://www.instagram.com/sun_jiraplus" },
+      { "img": "ig3.jpg", "url": "https://www.instagram.com/sun_jiraplus" }
+    ]
+  }
+}
